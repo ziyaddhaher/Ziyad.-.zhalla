@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1, #ffb3c6);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 35px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(255, 71, 126, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 10;
+            width: 85%;
+            max-width: 400px;
+        }
+        .main-heart {
+            font-size: 60px;
+            color: #ff477e;
+            animation: pulse 1.2s infinite alternate ease-in-out;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        @keyframes pulse {
+            to { transform: scale(1.25); filter: drop-shadow(0 0 15px #ff477e); }
+        }
+        h1 {
+            color: #ff477e;
+            font-size: 2.2rem;
+            margin: 10px 0;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            color: #4a4a4a;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+            border-right: 2px solid #ff477e;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 100%;
+            animation: typing 3.5s steps(30, end) infinite alternate;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        .counter-box {
+            background: linear-gradient(135deg, #ff477e, #ff7096);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(255, 71, 126, 0.3);
+        }
+        .days-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .days-label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 71, 126, 0.45);
+            animation: floatUp linear infinite;
+            bottom: -50px;
+            user-select: none;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-heart">❤️</div>
+        <h1>Ziyad & Pari</h1>
+        <div class="subtitle">تۆ جوانترین ڕووداوی ژیانی منیت...</div>
+        
+        <div class="counter-box">
+            <!-- ژمارەی ڕۆژەکان لێرەدا کرا بە ١٤٦ ڕۆژ بە جێگیری -->
+            <span class="days-number" id="daysCount">146</span>
+            <span class="days-label">ڕۆژ پێکەوەین</span>
+        </div>
+    </div>
+
+    <script>
+        // دروستکردنی دڵە فڕیوەکان لە پاشبنەما
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 12 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 146);
+    </script>
+</body>
+</html>
